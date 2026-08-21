@@ -43,7 +43,7 @@
         --panel-soft: rgba(52, 65, 82, 0.45);
         --panel-soft-2: rgba(100, 116, 139, 0.28);
         --card: rgba(255, 255, 255, 0.117);
-        --line: rgba(255, 255, 255, 0.12);
+        --line: rgba(255, 255, 255, 0.178);
         --line-strong: rgba(255, 255, 255, 0.18);
         --text: #edf2ff;
         --text-soft: rgba(237, 242, 255, 0.72);
@@ -54,7 +54,7 @@
         --purple: #6a5ef7;
         --purple-2: #4f47d9;
         --orange: #f8a93f;
-        --shadow: rgba(0, 0, 0, 0.18);
+        --shadow: rgba(0, 0, 0, 0.296);
       }
 
       * {
@@ -118,8 +118,8 @@
       }
 
       .units-toggle {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
         border-radius: 0.8rem;
         color: var(--text);
         display: inline-flex;
@@ -174,8 +174,8 @@
         width: 100%;
         height: 4.2rem;
         border-radius: 1rem;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        background: var(--panel-soft);
         color: var(--text);
         padding: 0 1rem 0 3.5rem;
         font-size: 1.05rem;
@@ -243,6 +243,80 @@
 
       .status-box.error {
         color: var(--text);
+      }
+
+      .error-state {
+        min-height: calc(100vh - 11rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 3rem 1rem 5rem;
+      }
+
+      .error-state.hidden {
+        display: none;
+      }
+
+      .error-icon {
+        position: relative;
+        width: 7rem;
+        height: 7rem;
+        border-radius: 50%;
+        border: 5px solid rgba(237, 242, 255, 0.75);
+        margin-bottom: 1.4rem;
+      }
+
+      .error-icon::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 4rem;
+        height: 0.32rem;
+        border-radius: 999px;
+        background: rgba(237, 242, 255, 0.75);
+        transform: rotate(-45deg);
+      }
+
+      .error-state h2 {
+        margin: 0;
+        font-size: clamp(3.2rem, 6vw, 5rem);
+        line-height: 0.95;
+        letter-spacing: -0.07em;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .error-state p {
+        max-width: 42rem;
+        margin: 1.4rem auto 0;
+        font-size: clamp(1.05rem, 2.1vw, 1.8rem);
+        line-height: 1.45;
+        color: rgba(237, 242, 255, 0.75);
+      }
+
+      .retry-btn {
+        margin-top: 1.7rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        min-width: 8.8rem;
+        min-height: 3.15rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 0.8rem;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        font-size: 1.05rem;
+        font-weight: 600;
+        box-shadow: none;
+      }
+
+      .retry-icon {
+        font-size: 1.3rem;
+        line-height: 1;
       }
 
       /* Utility class used to hide status and other transient UI elements */
@@ -448,17 +522,17 @@
       }
 
       .panel.right-panel {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--panel);
+        border: 1px solid var(--line);
         padding: 1.2rem 1rem 0.6rem;
         grid-column: 2;
         grid-row: 1/ span 3;
       }
 
       .dropdown-toggle-inline {
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--panel-soft);
         color: var(--text);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--line);
         border-radius: 0.75rem;
         padding: 0.38rem 0.8rem;
         font-size: 0.95rem;

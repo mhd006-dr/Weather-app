@@ -85,6 +85,16 @@
           <div id="statusBox" class="status-box hidden" role="status" aria-live="polite"></div>
         </div>
 
+        <div id="errorState" class="error-state hidden" aria-live="polite">
+          <div class="error-icon" aria-hidden="true"></div>
+          <h2>Something went wrong</h2>
+          <p>We couldn't connect to the server (API error). Please try again in a few moments.</p>
+          <button id="retryButton" type="button" class="retry-btn">
+            <span class="retry-icon" aria-hidden="true">↻</span>
+            <span>Retry</span>
+          </button>
+        </div>
+
         <div id="weatherContent" class="hidden">
 
           <div class="weather-grid">
